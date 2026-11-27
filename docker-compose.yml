@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  master:
+    build: ./master
+    container_name: aerodfs-master
+    ports:
+      - "8000:8000"
+    environment:
+      - DATANODES=http://datanode1:5000,http://datanode2:5000,http://datanode3:5000
+    depends_on:
+      - datanode1
+      - datanode2
+      - datanode3
+    networks:
+      - aerodfs-net
+
+  datanode1:
+    build: ./datanode
+    container_name: aerodfs-datanode1
+    environment:
+      - NODE_ID=datanode-1
+    networks:
+      - aerodfs-net
+
+  datanode2:
+    build: ./datanode
+    container_name: aerodfs-datanode2
+    environment:
+      - NODE_ID=datanode-2
+    networks:
+      - aerodfs-net
+
+  datanode3:
+    build: ./datanode
+    container_name: aerodfs-datanode3
+    environment:
+      - NODE_ID=datanode-3
+    networks:
+      - aerodfs-net
+
+networks:
+  aerodfs-net:
+    driver: bridge
